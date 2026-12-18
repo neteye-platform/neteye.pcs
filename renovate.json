@@ -1,4 +1,13 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>neteye-platform/repo-commons"]
+  "extends": ["github>neteye-platform/repo-commons"],
+  "packageRules": [
+    {
+      "description": "ansible-core 2.16 runs only on Python 3.10-3.12.",
+      "matchManagers": ["github-actions"],
+      "matchDepTypes": ["uses-with"],
+      "matchPackageNames": ["actions/python-versions"],
+      "allowedVersions": "<3.13"
+    }
+  ]
 }
